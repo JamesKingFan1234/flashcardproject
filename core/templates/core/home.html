@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Flashcard App - Main Menu</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; margin-top: 50px; }
+        .menu-btn { 
+            display: block; width: 200px; margin: 20px auto; padding: 15px; 
+            font-size: 18px; text-decoration: none; background-color: #007BFF; 
+            color: white; border-radius: 5px; 
+        }
+        .menu-btn:hover { background-color: #0056b3; }
+    </style>
+</head>
+<body>
+    <h1>Welcome to the Flashcard App!</h1>
+    
+    {% if message %}
+        <p style="color: red;"><strong>{{ message }}</strong></p>
+    {% endif %}
+
+    <a href="{% url 'add_question' %}" class="menu-btn">1. Enter Questions</a>
+    <a href="{% url 'select_subject' %}" class="menu-btn">2. Answer Questions</a>
+</body>
+</html>

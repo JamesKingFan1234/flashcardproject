@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quiz</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; margin-top: 50px; }
+        .answer-btn { padding: 20px; font-size: 18px; margin: 10px; cursor: pointer; }
+        #answers-section { display: none; } /* hidden by default */
+    </style>
+</head>
+<body>
+    <a href="/">Back to Main Menu</a>
+    
+    <h1>{{ subject }} Quiz</h1>
+    <h3 id="instruction">Memorize the question! It will disappear in 3 seconds...</h3>
+
+    <h2 id="question-text">{{ card.question }}</h2>
+
+    <div id="answers-section">
+        {% for ans in answers %}
+            <button class="answer-btn" onclick="checkAnswer('{{ ans }}', '{{ card.correct_answer }}')">
+                {{ ans }}
+            </button>
+        {% endfor %}
+    </div>
+
+    <h1 id="result-message"></h1>
+    <a href="/quiz/{{ subject }}/" id="next-btn" style="display: none;">Next Random Question</a>
+
+    <script>
+        // wait 3 seconds then hide question and show answers
+        setTimeout(function() {
+            document.getElementById('question-text').style.display = 'none';
+            document.getElementById('instruction').style.display = 'none';
+            document.getElementById('answers-section').style.display = 'block';
+        }, 3000);
+
+        // Check answer
+        function checkAnswer(selectedAnswer, correctAnswer) {
+            let resultText = document.getElementById('result-message');
+            
+            // selection logic
+            if (selectedAnswer === correctAnswer) {
+                resultText.innerHTML = "✅ Correct!";
+                resultText.style.color = "green";
+            } else {
+                resultText.innerHTML = "❌ Incorrect!";
+                resultText.style.color = "red";
+            }
+            
+            // hide answers and show next button
+            document.getElementById('answers-section').style.display = 'none';
+            document.getElementById('next-btn').style.display = 'inline-block';
+        }
+    </script>
+</body>
+</html>

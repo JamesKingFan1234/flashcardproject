@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Select Subject</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; margin-top: 50px; }
+        form { margin-top: 20px; }
+        select { padding: 10px; font-size: 16px; margin-right: 10px; }
+        button { padding: 10px 20px; font-size: 16px; background-color: #28a745; color: white; border: none; cursor: pointer; border-radius: 5px; }
+        .nav-btn { display: block; margin-top: 30px; text-decoration: none; color: #007BFF; }
+    </style>
+</head>
+<body>
+    <h1>Choose a Subject for the Quiz</h1>
+    
+    <form method="POST" action="{% url 'select_subject' %}">
+        {% csrf_token %}
+        <select name="subject" required>
+            <option value="" disabled selected>Select a subject...</option>
+            <option value="Maths">Maths</option>
+            <option value="English">English</option>
+            <option value="Science">Science</option>
+        </select>
+        <button type="submit">Start Quiz</button>
+    </form>
+
+    <a href="{% url 'home' %}" class="nav-btn">Main Menu</a>
+</body>
+</html>

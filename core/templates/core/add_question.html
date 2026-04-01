@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Question</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; margin-top: 50px; }
+        form { display: inline-block; text-align: left; padding: 20px; border: 1px solid #ccc; border-radius: 5px; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; font-weight: bold; }
+        input[type="text"], select { width: 100%; padding: 8px; margin-top: 5px; box-sizing: border-box; }
+        .submit-btn { padding: 10px 20px; background-color: #28a745; color: white; border: none; border-radius: 5px; cursor: pointer; }
+        .nav-btn { display: block; margin-top: 20px; text-decoration: none; color: #007BFF; }
+    </style>
+</head>
+<body>
+    <h1>Add a New Flashcard</h1>
+    
+    <form method="POST" action="{% url 'add_question' %}">
+        {% csrf_token %}
+        
+        <div class="form-group">
+            <label for="subject">Subject:</label>
+            <select name="subject" id="subject" required>
+                <option value="Maths">Maths</option>
+                <option value="English">English</option>
+                <option value="Science">Science</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="question">Question:</label>
+            <input type="text" name="question" id="question" required>
+        </div>
+
+        <div class="form-group">
+            <label for="correct_answer">Correct Answer:</label>
+            <input type="text" name="correct_answer" id="correct_answer" required>
+        </div>
+
+        <div class="form-group">
+            <label for="incorrect_answer">Incorrect Answer (Distractor):</label>
+            <input type="text" name="incorrect_answer" id="incorrect_answer" required>
+        </div>
+
+        <button type="submit" class="submit-btn">Submit</button>
+    </form>
+
+    <a href="{% url 'home' %}" class="nav-btn">Main Menu</a>
+</body>
+</html>
